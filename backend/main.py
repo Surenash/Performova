@@ -42,10 +42,14 @@ async def root():
     }
 
 # Initialize Matrix Admin with the primary ASYNC engine
+MATRIX_ADMIN_SECRET = os.getenv("MATRIX_ADMIN_SECRET")
+if not MATRIX_ADMIN_SECRET:
+    raise ValueError("MATRIX_ADMIN_SECRET environment variable is not set")
+
 admin = MatrixAdmin(
     app,
     engine=engine,
-    secret_key=os.getenv("MATRIX_ADMIN_SECRET", "my-super-secret-matrix-key-change-it-now"),
+    secret_key=MATRIX_ADMIN_SECRET,
     title="Performova Admin",
 )
 
