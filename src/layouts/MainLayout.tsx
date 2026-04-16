@@ -1,17 +1,22 @@
 import { Outlet, Link } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Moon, Sun } from "lucide-react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { cn } from "@/lib/utils"
 
 export default function MainLayout() {
   const [isDark, setIsDark] = useState(false)
 
-  // NOTE: True dark mode logic isn't fully implemented yet,
-  // but we add the toggle UI per user request.
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add("dark")
+    } else {
+      document.documentElement.classList.remove("dark")
+    }
+  }, [isDark])
+
   const toggleTheme = () => {
     setIsDark(!isDark)
-    // Future: add logic to put 'dark' class on document element
   }
 
   return (
